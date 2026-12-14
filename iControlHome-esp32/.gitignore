@@ -47,6 +47,7 @@ pnpm-debug.log*
 # Python
 **/venv/
 **/.venv/
+**/.venv310/
 **/__pycache__/
 **/*.pyc
 **/*.pyo

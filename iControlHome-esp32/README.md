@@ -56,13 +56,16 @@ Before running it, edit the following values near the top of `camera.py`:
 From the `iControlHome-esp32/` directory, run:
 
 ```powershell
-py -3.10 -m venv venv
-.\venv\Scripts\activate
-pip install dlib-bin
-pip install face-recognition --no-deps
-pip install -r requirements.txt
+py -3.10 -m venv .venv310
+.\.venv310\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m pip install --no-deps face-recognition==1.3.0
 python camera.py
 ```
+
+`dlib-bin` supplies the Windows-compatible `dlib` module. Install `face-recognition`
+with `--no-deps` so pip does not try to build the separate `dlib` source package.
 
 To change the backend URL, camera token, or ESP32 Wi-Fi settings, update `camera.py` and `main.py` directly.
 
@@ -74,11 +77,11 @@ To use `esptool`, run:
 
 ```bash
 pip install esptool
-python -m esptool --port COM5 erase-flash
-python -m esptool --chip esp32 --port COM5 write-flash -z 0x1000 esp32.bin
+python -m esptool --port COM3 erase-flash
+python -m esptool --chip esp32 --port COM3 write-flash -z 0x1000 esp32.bin
 ```
 
-Replace `COM5` with the serial port used by your device.
+Replace `COM3` with the serial port used by your device.
 
 If using **MicroPico** or **Thonny**, edit `main.py` directly and upload it to the board.
 

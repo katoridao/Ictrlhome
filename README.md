@@ -143,11 +143,11 @@ The camera service uploads detection events and face metadata to backend endpoin
 ### ESP32 + Camera Service
 
 - MicroPython on ESP32
-- Python `3.10+`
+- Python `3.10` (recommended for the camera service)
 - OpenCV
 - NumPy
 - `face_recognition`
-- `dlib`
+- `dlib-bin` (prebuilt `dlib` package for Windows)
 - `requests`
 - `esptool` for flashing
 
@@ -277,14 +277,18 @@ Upload the file to the ESP32 using Thonny, MicroPico, or `esptool`.
 
 ### 5) Camera Service
 
-```bash
-cd ../iControlHome-esp32
-py -3.10 -m venv venv
-./venv/Scripts/activate
-pip install dlib-bin
-pip install face-recognition --no-deps
-pip install -r requirements.txt
+```powershell
+cd ..\iControlHome-esp32
+py -3.10 -m venv .venv310
+.\.venv310\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m pip install --no-deps face-recognition==1.3.0
 ```
+
+Install `face-recognition` separately with `--no-deps`: `dlib-bin` provides the
+Windows `dlib` module, while pip would otherwise try to build the separate `dlib`
+source package.
 
 Update `camera.py`:
 
@@ -338,9 +342,11 @@ Update `camera.py`:
 
 6. **Start Camera Service**
 
-   ```bash
+   From the repository root in PowerShell:
+
+   ```powershell
    cd iControlHome-esp32
-   ./venv/Scripts/activate
+   .\.venv310\Scripts\Activate.ps1
    python camera.py
    ```
 
@@ -406,8 +412,8 @@ Update `camera.py`:
 
 ### Camera service fails
 
-- Verify Python `3.10+`
-- Confirm `dlib-bin` and `face-recognition` are installed
+- Use Python `3.10` and the `.venv310` environment
+- Confirm `dlib-bin` is installed and `face-recognition` was installed with `--no-deps`
 - Check that `SERVER_BASE_URL`, `HOUSE_ID`, and `DEVICE_TOKEN` are set correctly
 - Make sure a webcam is available and `CAMERA_INDEX` points to the correct device
 
